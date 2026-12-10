@@ -1,0 +1,11 @@
+.git
+.gitignore
+**/__pycache__
+*.pyc
+solver/build
+reports/*.json
+reports/*.md
+reports/.dev-*
+/tmp
+*.log
+.DS_Store

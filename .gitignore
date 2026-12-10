@@ -1,0 +1,16 @@
+# 构建产物（可由 make 重新生成；交付环境已保留构建好的二进制）
+solver/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# 本地运行状态/缓存
+.feed-station-state.json
+reports/.dev-*
+*.corrupt
+
+# 临时与日志
+/tmp/
+*.log
+.DS_Store

@@ -1,0 +1,715 @@
+[
+  {
+    "index": 0,
+    "cmd": {
+      "cmd": "reset"
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "decision": "reset",
+      "reason": "已复位：无柱、退馈待机（初始态）",
+      "seq": 1,
+      "state": {
+        "version": 1,
+        "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+        "limits": {
+          "Lambda": 10.0,
+          "Delta": 12.0,
+          "kappa0": 0.35
+        },
+        "needles": {
+          "A": [
+            0.15,
+            0.5
+          ],
+          "B": [
+            0.85,
+            0.5
+          ]
+        },
+        "columns": [],
+        "feed": "retracted",
+        "active_needle": null,
+        "seq": 1,
+        "created_at": "2026-12-10T17:01:36+00:00",
+        "updated_at": "2026-12-10T17:01:36+00:00"
+      }
+    }
+  },
+  {
+    "index": 1,
+    "cmd": {
+      "cmd": "configure",
+      "columns": [
+        {
+          "cx": 0.65,
+          "cy": 0.5,
+          "eps": 9.0
+        }
+      ]
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "decision": "stored-direct",
+      "reason": "退馈待机态：合法改配已直接存储",
+      "evaluation": {
+        "grids": {
+          "40": {
+            "ok": true,
+            "N": 40,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.999372301,
+            "lambda2": 32.44059422,
+            "gap": 24.44122192,
+            "kappaA": 0.3059318243,
+            "kappaB": 0.6783873588,
+            "dofs": 1521,
+            "lanczos_k": 180,
+            "residual1": 1.45718e-13,
+            "residual2": 1.01787e-13,
+            "cg_iters1": 824,
+            "cg_iters2": 1632,
+            "rss_kb": 5748,
+            "_wall_s": 0.222
+          },
+          "80": {
+            "ok": true,
+            "N": 80,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.995836093,
+            "lambda2": 32.57796041,
+            "gap": 24.58212432,
+            "kappaA": 0.3055720012,
+            "kappaB": 0.6781801731,
+            "dofs": 6241,
+            "lanczos_k": 180,
+            "residual1": 2.91982e-09,
+            "residual2": 0.0010947,
+            "cg_iters1": 1749,
+            "cg_iters2": 3666,
+            "rss_kb": 13304,
+            "_wall_s": 0.845
+          }
+        },
+        "grid_pair": [
+          40,
+          80
+        ],
+        "convergence": {
+          "rel_lambda1_diff": 0.0004422561892052374,
+          "gate": 0.01,
+          "pass": true
+        },
+        "fine": {
+          "N": 80,
+          "scheme": "fem-q1-lump",
+          "lambda1": 7.995836093,
+          "lambda2": 32.57796041,
+          "gap": 24.58212432,
+          "kappaA": 0.3055720012,
+          "kappaB": 0.6781801731,
+          "rss_kb": 13304,
+          "residual1": 2.91982e-09,
+          "residual2": 0.0010947
+        },
+        "criteria": {
+          "lambda1_ok": true,
+          "gap_ok": true,
+          "all_feed_criteria_pass": true,
+          "limits": {
+            "Lambda": 10.0,
+            "Delta": 12.0,
+            "kappa0": 0.35
+          }
+        },
+        "needles": {
+          "kappa": {
+            "A": 0.3055720012,
+            "B": 0.6781801731
+          },
+          "kappa0": 0.35,
+          "qualifying": [
+            "B"
+          ],
+          "best": "B"
+        }
+      },
+      "seq": 2,
+      "state": {
+        "version": 1,
+        "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+        "limits": {
+          "Lambda": 10.0,
+          "Delta": 12.0,
+          "kappa0": 0.35
+        },
+        "needles": {
+          "A": [
+            0.15,
+            0.5
+          ],
+          "B": [
+            0.85,
+            0.5
+          ]
+        },
+        "columns": [
+          {
+            "cx": 0.65,
+            "cy": 0.5,
+            "eps": 9.0
+          }
+        ],
+        "feed": "retracted",
+        "active_needle": null,
+        "seq": 2,
+        "created_at": "2026-12-10T17:01:36+00:00",
+        "updated_at": "2026-12-10T17:01:37+00:00"
+      }
+    }
+  },
+  {
+    "index": 2,
+    "cmd": {
+      "cmd": "open_feed"
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "decision": "open-select",
+      "reason": "开馈：λ1=7.996≤Λ，模距=24.582≥Δ，投 κ 最大达标针 B（κA=0.306, κB=0.678）",
+      "evaluation": {
+        "grids": {
+          "40": {
+            "ok": true,
+            "N": 40,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.999372301,
+            "lambda2": 32.44059422,
+            "gap": 24.44122192,
+            "kappaA": 0.3059318243,
+            "kappaB": 0.6783873588,
+            "dofs": 1521,
+            "lanczos_k": 180,
+            "residual1": 1.45718e-13,
+            "residual2": 1.01787e-13,
+            "cg_iters1": 824,
+            "cg_iters2": 1632,
+            "rss_kb": 5748,
+            "_wall_s": 0.222
+          },
+          "80": {
+            "ok": true,
+            "N": 80,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.995836093,
+            "lambda2": 32.57796041,
+            "gap": 24.58212432,
+            "kappaA": 0.3055720012,
+            "kappaB": 0.6781801731,
+            "dofs": 6241,
+            "lanczos_k": 180,
+            "residual1": 2.91982e-09,
+            "residual2": 0.0010947,
+            "cg_iters1": 1749,
+            "cg_iters2": 3666,
+            "rss_kb": 13304,
+            "_wall_s": 0.845
+          }
+        },
+        "grid_pair": [
+          40,
+          80
+        ],
+        "convergence": {
+          "rel_lambda1_diff": 0.0004422561892052374,
+          "gate": 0.01,
+          "pass": true
+        },
+        "fine": {
+          "N": 80,
+          "scheme": "fem-q1-lump",
+          "lambda1": 7.995836093,
+          "lambda2": 32.57796041,
+          "gap": 24.58212432,
+          "kappaA": 0.3055720012,
+          "kappaB": 0.6781801731,
+          "rss_kb": 13304,
+          "residual1": 2.91982e-09,
+          "residual2": 0.0010947
+        },
+        "criteria": {
+          "lambda1_ok": true,
+          "gap_ok": true,
+          "all_feed_criteria_pass": true,
+          "limits": {
+            "Lambda": 10.0,
+            "Delta": 12.0,
+            "kappa0": 0.35
+          }
+        },
+        "needles": {
+          "kappa": {
+            "A": 0.3055720012,
+            "B": 0.6781801731
+          },
+          "kappa0": 0.35,
+          "qualifying": [
+            "B"
+          ],
+          "best": "B"
+        }
+      },
+      "seq": 3,
+      "state": {
+        "version": 1,
+        "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+        "limits": {
+          "Lambda": 10.0,
+          "Delta": 12.0,
+          "kappa0": 0.35
+        },
+        "needles": {
+          "A": [
+            0.15,
+            0.5
+          ],
+          "B": [
+            0.85,
+            0.5
+          ]
+        },
+        "columns": [
+          {
+            "cx": 0.65,
+            "cy": 0.5,
+            "eps": 9.0
+          }
+        ],
+        "feed": "on",
+        "active_needle": "B",
+        "seq": 3,
+        "created_at": "2026-12-10T17:01:36+00:00",
+        "updated_at": "2026-12-10T17:01:38+00:00"
+      }
+    }
+  },
+  {
+    "index": 3,
+    "cmd": {
+      "cmd": "configure",
+      "columns": [
+        {
+          "cx": 0.45,
+          "cy": 0.5,
+          "eps": 9.0
+        }
+      ]
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "decision": "keep-current",
+      "reason": "在用针 B 的 κ=0.3720 ≥ κ0=0.35，留用；新配置已存，馈电与原针不变",
+      "evaluation": {
+        "grids": {
+          "40": {
+            "ok": true,
+            "N": 40,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.626633055,
+            "lambda2": 35.63522283,
+            "gap": 28.00858978,
+            "kappaA": 0.4832755666,
+            "kappaB": 0.3722928486,
+            "dofs": 1521,
+            "lanczos_k": 180,
+            "residual1": 1.53414e-13,
+            "residual2": 9.19456e-14,
+            "cg_iters1": 824,
+            "cg_iters2": 1648,
+            "rss_kb": 5504,
+            "_wall_s": 0.228
+          },
+          "80": {
+            "ok": true,
+            "N": 80,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.623118,
+            "lambda2": 35.8879826,
+            "gap": 28.2648646,
+            "kappaA": 0.4829825396,
+            "kappaB": 0.3719602183,
+            "dofs": 6241,
+            "lanczos_k": 180,
+            "residual1": 5.57121e-10,
+            "residual2": 0.00414373,
+            "cg_iters1": 1725,
+            "cg_iters2": 3712,
+            "rss_kb": 13268,
+            "_wall_s": 0.828
+          }
+        },
+        "grid_pair": [
+          40,
+          80
+        ],
+        "convergence": {
+          "rel_lambda1_diff": 0.00046110462936560433,
+          "gate": 0.01,
+          "pass": true
+        },
+        "fine": {
+          "N": 80,
+          "scheme": "fem-q1-lump",
+          "lambda1": 7.623118,
+          "lambda2": 35.8879826,
+          "gap": 28.2648646,
+          "kappaA": 0.4829825396,
+          "kappaB": 0.3719602183,
+          "rss_kb": 13268,
+          "residual1": 5.57121e-10,
+          "residual2": 0.00414373
+        },
+        "criteria": {
+          "lambda1_ok": true,
+          "gap_ok": true,
+          "all_feed_criteria_pass": true,
+          "limits": {
+            "Lambda": 10.0,
+            "Delta": 12.0,
+            "kappa0": 0.35
+          }
+        },
+        "needles": {
+          "kappa": {
+            "A": 0.4829825396,
+            "B": 0.3719602183
+          },
+          "kappa0": 0.35,
+          "qualifying": [
+            "A",
+            "B"
+          ],
+          "best": "A"
+        }
+      },
+      "seq": 4,
+      "state": {
+        "version": 1,
+        "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+        "limits": {
+          "Lambda": 10.0,
+          "Delta": 12.0,
+          "kappa0": 0.35
+        },
+        "needles": {
+          "A": [
+            0.15,
+            0.5
+          ],
+          "B": [
+            0.85,
+            0.5
+          ]
+        },
+        "columns": [
+          {
+            "cx": 0.45,
+            "cy": 0.5,
+            "eps": 9.0
+          }
+        ],
+        "feed": "on",
+        "active_needle": "B",
+        "seq": 4,
+        "created_at": "2026-12-10T17:01:36+00:00",
+        "updated_at": "2026-12-10T17:01:38+00:00"
+      }
+    }
+  },
+  {
+    "index": 4,
+    "cmd": {
+      "cmd": "configure",
+      "columns": [
+        {
+          "cx": 0.35,
+          "cy": 0.5,
+          "eps": 9.0
+        }
+      ]
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "decision": "switch",
+      "reason": "在用针 B κ=0.3056 < κ0=0.35，切到达标备针 A（κ=0.6782）；新配置已存，馈电保持，切至 A",
+      "evaluation": {
+        "grids": {
+          "40": {
+            "ok": true,
+            "N": 40,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.999372301,
+            "lambda2": 32.44059422,
+            "gap": 24.44122192,
+            "kappaA": 0.6783873588,
+            "kappaB": 0.3059318243,
+            "dofs": 1521,
+            "lanczos_k": 180,
+            "residual1": 1.50894e-13,
+            "residual2": 1.04583e-13,
+            "cg_iters1": 824,
+            "cg_iters2": 1632,
+            "rss_kb": 5652,
+            "_wall_s": 0.23
+          },
+          "80": {
+            "ok": true,
+            "N": 80,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 7.995836093,
+            "lambda2": 32.58240798,
+            "gap": 24.58657188,
+            "kappaA": 0.6781801763,
+            "kappaB": 0.305571996,
+            "dofs": 6241,
+            "lanczos_k": 180,
+            "residual1": 1.80973e-08,
+            "residual2": 0.00448595,
+            "cg_iters1": 1757,
+            "cg_iters2": 3688,
+            "rss_kb": 13248,
+            "_wall_s": 0.831
+          }
+        },
+        "grid_pair": [
+          40,
+          80
+        ],
+        "convergence": {
+          "rel_lambda1_diff": 0.0004422561892052374,
+          "gate": 0.01,
+          "pass": true
+        },
+        "fine": {
+          "N": 80,
+          "scheme": "fem-q1-lump",
+          "lambda1": 7.995836093,
+          "lambda2": 32.58240798,
+          "gap": 24.58657188,
+          "kappaA": 0.6781801763,
+          "kappaB": 0.305571996,
+          "rss_kb": 13248,
+          "residual1": 1.80973e-08,
+          "residual2": 0.00448595
+        },
+        "criteria": {
+          "lambda1_ok": true,
+          "gap_ok": true,
+          "all_feed_criteria_pass": true,
+          "limits": {
+            "Lambda": 10.0,
+            "Delta": 12.0,
+            "kappa0": 0.35
+          }
+        },
+        "needles": {
+          "kappa": {
+            "A": 0.6781801763,
+            "B": 0.305571996
+          },
+          "kappa0": 0.35,
+          "qualifying": [
+            "A"
+          ],
+          "best": "A"
+        }
+      },
+      "seq": 5,
+      "state": {
+        "version": 1,
+        "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+        "limits": {
+          "Lambda": 10.0,
+          "Delta": 12.0,
+          "kappa0": 0.35
+        },
+        "needles": {
+          "A": [
+            0.15,
+            0.5
+          ],
+          "B": [
+            0.85,
+            0.5
+          ]
+        },
+        "columns": [
+          {
+            "cx": 0.35,
+            "cy": 0.5,
+            "eps": 9.0
+          }
+        ],
+        "feed": "on",
+        "active_needle": "A",
+        "seq": 5,
+        "created_at": "2026-12-10T17:01:36+00:00",
+        "updated_at": "2026-12-10T17:01:39+00:00"
+      }
+    }
+  },
+  {
+    "index": 5,
+    "cmd": {
+      "cmd": "configure",
+      "columns": [
+        {
+          "cx": 0.35,
+          "cy": 0.5,
+          "eps": 9.0
+        },
+        {
+          "cx": 0.65,
+          "cy": 0.5,
+          "eps": 9.0
+        }
+      ]
+    },
+    "response": {
+      "ok": true,
+      "accepted": false,
+      "decision": "reject-criteria",
+      "reason": "驳回保旧态：细格模距 λ2−λ1=8.1668 < Δ=12（双柱/混模风险；λ1=6.0192）",
+      "evaluation": {
+        "grids": {
+          "40": {
+            "ok": true,
+            "N": 40,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 6.021327684,
+            "lambda2": 14.18317328,
+            "gap": 8.161845593,
+            "kappaA": 0.4605227549,
+            "kappaB": 0.4605227549,
+            "dofs": 1521,
+            "lanczos_k": 180,
+            "residual1": 1.11895e-13,
+            "residual2": 1.04471e-13,
+            "cg_iters1": 548,
+            "cg_iters2": 1228,
+            "rss_kb": 5612,
+            "_wall_s": 0.216
+          },
+          "80": {
+            "ok": true,
+            "N": 80,
+            "scheme": "fem-q1-lump",
+            "boundary": "inclusive",
+            "lambda1": 6.019164908,
+            "lambda2": 14.18593503,
+            "gap": 8.166770122,
+            "kappaA": 0.4604634775,
+            "kappaB": 0.4604638886,
+            "dofs": 6241,
+            "lanczos_k": 180,
+            "residual1": 4.32154e-07,
+            "residual2": 1.84607e-07,
+            "cg_iters1": 1589,
+            "cg_iters2": 3256,
+            "rss_kb": 13176,
+            "_wall_s": 0.792
+          }
+        },
+        "grid_pair": [
+          40,
+          80
+        ],
+        "convergence": {
+          "rel_lambda1_diff": 0.00035931496030719434,
+          "gate": 0.01,
+          "pass": true
+        },
+        "fine": {
+          "N": 80,
+          "scheme": "fem-q1-lump",
+          "lambda1": 6.019164908,
+          "lambda2": 14.18593503,
+          "gap": 8.166770122,
+          "kappaA": 0.4604634775,
+          "kappaB": 0.4604638886,
+          "rss_kb": 13176,
+          "residual1": 4.32154e-07,
+          "residual2": 1.84607e-07
+        },
+        "criteria": {
+          "lambda1_ok": true,
+          "gap_ok": false,
+          "all_feed_criteria_pass": false,
+          "limits": {
+            "Lambda": 10.0,
+            "Delta": 12.0,
+            "kappa0": 0.35
+          }
+        },
+        "needles": {
+          "kappa": {
+            "A": 0.4604634775,
+            "B": 0.4604638886
+          },
+          "kappa0": 0.35,
+          "qualifying": [
+            "A",
+            "B"
+          ],
+          "best": "B"
+        }
+      },
+      "seq": 6,
+      "state": {
+        "version": 1,
+        "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+        "limits": {
+          "Lambda": 10.0,
+          "Delta": 12.0,
+          "kappa0": 0.35
+        },
+        "needles": {
+          "A": [
+            0.15,
+            0.5
+          ],
+          "B": [
+            0.85,
+            0.5
+          ]
+        },
+        "columns": [
+          {
+            "cx": 0.35,
+            "cy": 0.5,
+            "eps": 9.0
+          }
+        ],
+        "feed": "on",
+        "active_needle": "A",
+        "seq": 6,
+        "created_at": "2026-12-10T17:01:36+00:00",
+        "updated_at": "2026-12-10T17:01:40+00:00"
+      }
+    }
+  }
+]

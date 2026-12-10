@@ -1,0 +1,715 @@
+{
+  "generated_at": "2026-12-10T17:01:41+00:00",
+  "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+  "repo": "/workspace",
+  "outdir": "/tmp/solo-check.rotinukr",
+  "summary": {
+    "total": 66,
+    "passed": 66,
+    "failed": 0,
+    "success": true
+  },
+  "limits": {
+    "Lambda": 10.0,
+    "Delta": 12.0,
+    "kappa0": 0.35
+  },
+  "tolerances": {
+    "lambda1": 0.03,
+    "gap": 0.1,
+    "kappa": 0.006
+  },
+  "anchor_results": {
+    "c1_x0.65_N80": {
+      "ok": true,
+      "N": 80,
+      "scheme": "fem-q1-lump",
+      "boundary": "inclusive",
+      "lambda1": 7.995836093,
+      "lambda2": 32.57796041,
+      "gap": 24.58212432,
+      "kappaA": 0.3055720012,
+      "kappaB": 0.6781801731,
+      "dofs": 6241,
+      "lanczos_k": 180,
+      "residual1": 2.91982e-09,
+      "residual2": 0.0010947,
+      "cg_iters1": 1749,
+      "cg_iters2": 3666,
+      "rss_kb": 13296
+    },
+    "c1_x0.65_N40": {
+      "ok": true,
+      "N": 40,
+      "scheme": "fem-q1-lump",
+      "boundary": "inclusive",
+      "lambda1": 7.999372301,
+      "lambda2": 32.44059422,
+      "gap": 24.44122192,
+      "kappaA": 0.3059318243,
+      "kappaB": 0.6783873588,
+      "dofs": 1521,
+      "lanczos_k": 180,
+      "residual1": 1.45718e-13,
+      "residual2": 1.01787e-13,
+      "cg_iters1": 824,
+      "cg_iters2": 1632,
+      "rss_kb": 5676
+    },
+    "c2_x0.45_N80": {
+      "ok": true,
+      "N": 80,
+      "scheme": "fem-q1-lump",
+      "boundary": "inclusive",
+      "lambda1": 7.623118,
+      "lambda2": 35.8879826,
+      "gap": 28.2648646,
+      "kappaA": 0.4829825396,
+      "kappaB": 0.3719602183,
+      "dofs": 6241,
+      "lanczos_k": 180,
+      "residual1": 5.57121e-10,
+      "residual2": 0.00414373,
+      "cg_iters1": 1725,
+      "cg_iters2": 3712,
+      "rss_kb": 13164
+    },
+    "c3_x0.35_N80": {
+      "ok": true,
+      "N": 80,
+      "scheme": "fem-q1-lump",
+      "boundary": "inclusive",
+      "lambda1": 7.995836093,
+      "lambda2": 32.58240798,
+      "gap": 24.58657188,
+      "kappaA": 0.6781801763,
+      "kappaB": 0.305571996,
+      "dofs": 6241,
+      "lanczos_k": 180,
+      "residual1": 1.80973e-08,
+      "residual2": 0.00448595,
+      "cg_iters1": 1757,
+      "cg_iters2": 3688,
+      "rss_kb": 13172
+    },
+    "c4_two_N80": {
+      "ok": true,
+      "N": 80,
+      "scheme": "fem-q1-lump",
+      "boundary": "inclusive",
+      "lambda1": 6.019164908,
+      "lambda2": 14.18593503,
+      "gap": 8.166770122,
+      "kappaA": 0.4604634775,
+      "kappaB": 0.4604638886,
+      "dofs": 6241,
+      "lanczos_k": 180,
+      "residual1": 4.32154e-07,
+      "residual2": 1.84607e-07,
+      "cg_iters1": 1589,
+      "cg_iters2": 3256,
+      "rss_kb": 13316
+    }
+  },
+  "max_rss_kb": 13316,
+  "checks": [
+    {
+      "group": "build",
+      "name": "build-cli",
+      "pass": true,
+      "detail": "CLI 存在且可执行：/workspace/solver/build/cavity-solve",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "build",
+      "name": "build-lib",
+      "pass": true,
+      "detail": "共享库存在：/workspace/solver/build/libcavity_bench.so",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "build",
+      "name": "build-probe",
+      "pass": true,
+      "detail": "锚点比对工具 probe 已构建",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "build",
+      "name": "build-abi-demo",
+      "pass": true,
+      "detail": "C ABI 示例 abi-demo 构建并调用 libcavity_bench.so 成功",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "anchors",
+      "name": "S1-lambda1",
+      "pass": true,
+      "detail": "λ1=7.9958 vs 参考 7.99（±0.03）",
+      "expected": 7.99,
+      "actual": 7.995836093,
+      "tol": 0.03
+    },
+    {
+      "group": "anchors",
+      "name": "S1-gap",
+      "pass": true,
+      "detail": "λ2−λ1=24.5821 vs 参考 24.6（±0.1）",
+      "expected": 24.6,
+      "actual": 24.58212432,
+      "tol": 0.1
+    },
+    {
+      "group": "anchors",
+      "name": "S1-kappaB",
+      "pass": true,
+      "detail": "κB=0.67818 vs 参考 0.678（±0.006）；κA=0.3056",
+      "expected": 0.678,
+      "actual": 0.6781801731,
+      "tol": 0.006
+    },
+    {
+      "group": "grids",
+      "name": "grid-convergence-40-80",
+      "pass": true,
+      "detail": "λ1(N40)=7.9994 λ1(N80)=7.9958 相对差=0.044% ≤1%",
+      "expected": 0.01,
+      "actual": 0.0004422561892052374,
+      "tol": null
+    },
+    {
+      "group": "anchors",
+      "name": "S2-kappaA",
+      "pass": true,
+      "detail": "κA=0.48298 vs 参考 0.483（±0.006）",
+      "expected": 0.483,
+      "actual": 0.4829825396,
+      "tol": 0.006
+    },
+    {
+      "group": "anchors",
+      "name": "S2-kappaB",
+      "pass": true,
+      "detail": "κB=0.37196 vs 参考 0.372（±0.006）",
+      "expected": 0.372,
+      "actual": 0.3719602183,
+      "tol": 0.006
+    },
+    {
+      "group": "decisions",
+      "name": "S2-B-still-qualifies",
+      "pass": true,
+      "detail": "0.45 处在用针 B κ=0.3720 ≥ κ0=0.35 → 留用 B",
+      "expected": 0.35,
+      "actual": 0.3719602183,
+      "tol": null
+    },
+    {
+      "group": "decisions",
+      "name": "S3-B-mismatch",
+      "pass": true,
+      "detail": "0.35 处 B κ=0.3056 < κ0=0.35（失配）",
+      "expected": 0.35,
+      "actual": 0.305571996,
+      "tol": null
+    },
+    {
+      "group": "decisions",
+      "name": "S3-A-qualifies",
+      "pass": true,
+      "detail": "0.35 处备针 A κ=0.6782 ≥ κ0 → 切 A",
+      "expected": 0.35,
+      "actual": 0.6781801763,
+      "tol": null
+    },
+    {
+      "group": "anchors",
+      "name": "S4-gap-anchor",
+      "pass": true,
+      "detail": "双柱模距=8.1668 vs 题面 8.16（±0.1）；λ1=6.0192",
+      "expected": 8.16,
+      "actual": 8.166770122,
+      "tol": 0.1
+    },
+    {
+      "group": "decisions",
+      "name": "S4-gap-below-Delta",
+      "pass": true,
+      "detail": "双柱模距 8.167 < Δ=12 → 混模驳回成立",
+      "expected": 12.0,
+      "actual": 8.166770122,
+      "tol": null
+    },
+    {
+      "group": "decisions",
+      "name": "S4-lambda1-within-Lambda",
+      "pass": true,
+      "detail": "双柱 λ1=6.0192 ≤ Λ=10（驳回仅因模距）",
+      "expected": 10.0,
+      "actual": 6.019164908,
+      "tol": null
+    },
+    {
+      "group": "memory",
+      "name": "memory-32MiB",
+      "pass": true,
+      "detail": "C++ 求解器峰值 RSS：/proc VmHWM max=13316 KiB（≈13.0 MiB）；wait4 ru_maxrss=22784 KiB（JSON rss_kb=13284）；门限 32768 KiB / 32 MiB",
+      "expected": 32768,
+      "actual": 22784,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S1-config-stored",
+      "pass": true,
+      "detail": "0.65 退馈态合法改配直存（decision=stored-direct）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S1-open-B",
+      "pass": true,
+      "detail": "开馈成功并投 B：feed=on needle=B κB=0.6782 λ1=7.996 gap=24.582",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S1-open-numbers",
+      "pass": true,
+      "detail": "开馈评估数值在锚点公差内",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S2-keep-B",
+      "pass": true,
+      "detail": "移 0.45 留 B（decision=keep-current）；κB=0.3720 κA=0.4830",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S2-numbers",
+      "pass": true,
+      "detail": "0.45 锚点 κA=0.483/κB=0.372 命中公差",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S3-switch-A",
+      "pass": true,
+      "detail": "移 0.35 切 A（decision=switch）；在用针 B κ=0.3056 < κ0=0.35，切到达标备针 A（κ=0.6782）；新配置已存，馈电保持，切至 A",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S4-rejected",
+      "pass": true,
+      "detail": "添 0.65 被驳回（decision=reject-criteria）：驳回保旧态：细格模距 λ2−λ1=8.1668 < Δ=12（双柱/混模风险；λ1=6.0192）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S4-preserve-state",
+      "pass": true,
+      "detail": "驳回保旧态：columns=[{'cx': 0.35, 'cy': 0.5, 'eps': 9.0}] feed=on needle=A",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "inproc-S4-gap-8.16",
+      "pass": true,
+      "detail": "驳回依据细格模距 gap=8.1668 ≈ 8.16（±0.1）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "persistence",
+      "name": "inproc-restart-readable",
+      "pass": true,
+      "detail": "重建实例后状态可读：feed=on needle=A cols=[{'cx': 0.35, 'cy': 0.5, 'eps': 9.0}] history=6",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:three-columns",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=柱数量非法：腔内最多放置 2 根方柱（收到 3 根）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:eps-too-high",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=第1根柱介电常数非法：ε 必须满足 1 < ε ≤ 12（收到 12.5）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:eps-equals-one",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=第1根柱介电常数非法：ε 必须满足 1 < ε ≤ 12（收到 1）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:out-of-cavity-center",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=第1根柱中心(0.05,0.5)非法：边长 0.2 的方柱须完整位于 [0,1]² 内（中心∈[0.1,0.9]）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:overlap",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=柱位非法：第1根与第2根方柱正面积重叠",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:contains-needle-A",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=第1根柱位形非法：方柱不得包含馈电针 A(0.15,0.5)",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal:contains-needle-B",
+      "pass": true,
+      "detail": "期望驳回；实际 accepted=False decision=illegal reason=第1根柱位形非法：方柱不得包含馈电针 B(0.85,0.5)",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "illegal",
+      "name": "illegal-state-unchanged",
+      "pass": true,
+      "detail": "全部非法命令后状态保持初态：[] retracted",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "api-compat",
+      "name": "alias-xy-epsilon-side",
+      "pass": true,
+      "detail": "别名归一化后持久化：[{'cx': 0.65, 'cy': 0.5, 'eps': 9.0}]（accepted=True, stored-direct）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S1-config-stored",
+      "pass": true,
+      "detail": "0.65 退馈态合法改配直存（decision=stored-direct）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S1-open-B",
+      "pass": true,
+      "detail": "开馈成功并投 B：feed=on needle=B κB=0.6782 λ1=7.996 gap=24.582",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S1-open-numbers",
+      "pass": true,
+      "detail": "开馈评估数值在锚点公差内",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S2-keep-B",
+      "pass": true,
+      "detail": "移 0.45 留 B（decision=keep-current）；κB=0.3720 κA=0.4830",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S2-numbers",
+      "pass": true,
+      "detail": "0.45 锚点 κA=0.483/κB=0.372 命中公差",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S3-switch-A",
+      "pass": true,
+      "detail": "移 0.35 切 A（decision=switch）；在用针 B κ=0.3056 < κ0=0.35，切到达标备针 A（κ=0.6782）；新配置已存，馈电保持，切至 A",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S4-rejected",
+      "pass": true,
+      "detail": "添 0.65 被驳回（decision=reject-criteria）：驳回保旧态：细格模距 λ2−λ1=8.1668 < Δ=12（双柱/混模风险；λ1=6.0192）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S4-preserve-state",
+      "pass": true,
+      "detail": "驳回保旧态：columns=[{'cx': 0.35, 'cy': 0.5, 'eps': 9.0}] feed=on needle=A",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "scenario",
+      "name": "http-S4-gap-8.16",
+      "pass": true,
+      "detail": "驳回依据细格模距 gap=8.1668 ≈ 8.16（±0.1）",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "http",
+      "name": "http-health",
+      "pass": true,
+      "detail": "GET /health → feed-station feed-station 1.0.0 (GSB solo-baseline-e6ae3a29)",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "persistence",
+      "name": "http-restart-same-statefile",
+      "pass": true,
+      "detail": "复用同一状态文件：/tmp/solo-check.rotinukr/http-state-shared.json",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "persistence",
+      "name": "http-restart-readable",
+      "pass": true,
+      "detail": "HTTP 重启后状态：feed=on needle=A columns=[{'cx': 0.35, 'cy': 0.5, 'eps': 9.0}]",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:docker-compose.yml",
+      "pass": true,
+      "detail": "存在且非空：docker-compose.yml",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:Dockerfile",
+      "pass": true,
+      "detail": "存在且非空：Dockerfile",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:Makefile",
+      "pass": true,
+      "detail": "存在且非空：Makefile",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:README.md",
+      "pass": true,
+      "detail": "存在且非空：README.md",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:.dockerignore",
+      "pass": true,
+      "detail": "存在且非空：.dockerignore",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:.gitignore",
+      "pass": true,
+      "detail": "存在且非空：.gitignore",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:solver/cavity_bench.h",
+      "pass": true,
+      "detail": "存在且非空：solver/cavity_bench.h",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:solver/cavity_bench.cpp",
+      "pass": true,
+      "detail": "存在且非空：solver/cavity_bench.cpp",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:solver/cavity_solve_cli.cpp",
+      "pass": true,
+      "detail": "存在且非空：solver/cavity_solve_cli.cpp",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:solver/abi_demo.c",
+      "pass": true,
+      "detail": "存在且非空：solver/abi_demo.c",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:solver/probe.cpp",
+      "pass": true,
+      "detail": "存在且非空：solver/probe.cpp",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:station/server.py",
+      "pass": true,
+      "detail": "存在且非空：station/server.py",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:station/feed_station.py",
+      "pass": true,
+      "detail": "存在且非空：station/feed_station.py",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:station/scenario.py",
+      "pass": true,
+      "detail": "存在且非空：station/scenario.py",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:scripts/selftest.py",
+      "pass": true,
+      "detail": "存在且非空：scripts/selftest.py",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:scripts/scenario_client.py",
+      "pass": true,
+      "detail": "存在且非空：scripts/scenario_client.py",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:scripts/reproduce.sh",
+      "pass": true,
+      "detail": "存在且非空：scripts/reproduce.sh",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    },
+    {
+      "group": "deliverable",
+      "name": "deliverable:samples/scenario.json",
+      "pass": true,
+      "detail": "存在且非空：samples/scenario.json",
+      "expected": null,
+      "actual": null,
+      "tol": null
+    }
+  ],
+  "notes": [
+    "题面 8.16 为双柱构型细格模距 λ2-λ1（混模），非 λ1；该构型 λ1≈6.02。",
+    "默认离散：Q1 双线性有限元 + 行和集中质量，N=40/80；决策用 N=80。"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "task_id": "solo-baseline-e6ae3a29-2d91-4c11-bd06-b304bb5fb179",
+  "title": "射频腔配谐切馈台 — 规定动作序列与锚点",
+  "cavity": {"L": 1.0, "boundary": "u=0 on all four walls"},
+  "needles": {
+    "A": {"x": 0.15, "y": 0.5},
+    "B": {"x": 0.85, "y": 0.5}
+  },
+  "column_spec": {"side": 0.2, "half": 0.1, "eps_range": "(1,12]", "max_count": 2, "overlap": "positive-area forbidden", "must_not_contain_needles": true},
+  "limits": {"Lambda": 10.0, "Delta": 12.0, "kappa0": 0.35},
+  "grids": [40, 80],
+  "convergence": "|lambda1_N80 - lambda1_N40| / lambda1_N80 <= 0.01; decisions use N=80 fine grid",
+  "tolerances": {"lambda1": 0.03, "gap": 0.1, "kappa": 0.006},
+  "default_column": {"y": 0.5, "eps": 9.0},
+  "steps": [
+    {
+      "id": "S0-initial",
+      "intent": "初态：无柱、退馈待机",
+      "command": {"cmd": "reset"},
+      "expect_state": {"columns": [], "feed": "retracted", "active_needle": null}
+    },
+    {
+      "id": "S1-open-at-0.65",
+      "intent": "放入 x=0.65 柱（退馈态合法改配直存），随后开馈",
+      "commands": [
+        {"cmd": "configure", "columns": [{"cx": 0.65, "cy": 0.5, "eps": 9.0}]},
+        {"cmd": "open_feed"}
+      ],
+      "reference_fine": {"lambda1": 7.99, "gap": 24.6, "kappaA": null, "kappaB": 0.678},
+      "expect_decision": {"feed": "on", "active_needle": "B", "accepted": true, "reason_contains": "B"}
+    },
+    {
+      "id": "S2-move-0.45-keep-B",
+      "intent": "柱移到 x=0.45；在用针 B 仍 >= kappa0，留用 B（A 虽更大也不切）",
+      "command": {"cmd": "configure", "columns": [{"cx": 0.45, "cy": 0.5, "eps": 9.0}]},
+      "reference_fine": {"lambda1": null, "gap": null, "kappaA": 0.483, "kappaB": 0.372},
+      "expect_decision": {"accepted": true, "feed": "on", "active_needle": "B", "kept_needle": "B"}
+    },
+    {
+      "id": "S3-move-0.35-switch-A",
+      "intent": "柱移到 x=0.35；B 失配(<0.35)，切到达标的备针 A",
+      "command": {"cmd": "configure", "columns": [{"cx": 0.35, "cy": 0.5, "eps": 9.0}]},
+      "reference_fine": {"lambda1": null, "gap": null, "kappaA": null, "kappaB": null},
+      "expect_decision": {"accepted": true, "feed": "on", "active_needle": "A", "switched_to": "A"}
+    },
+    {
+      "id": "S4-add-0.65-reject",
+      "intent": "在 0.35 基础上添 x=0.65 第二柱（双柱混模，模距 8.16 < Delta=12），驳回并保旧态",
+      "command": {"cmd": "configure", "columns": [
+        {"cx": 0.35, "cy": 0.5, "eps": 9.0},
+        {"cx": 0.65, "cy": 0.5, "eps": 9.0}
+      ]},
+      "reference_fine": {"lambda1": 6.02, "gap": 8.16, "kappaA": null, "kappaB": null},
+      "note": "题面 8.16 即细格模距 lambda2-lambda1（双柱近混模）；lambda1 约 6.02。模距 < Delta=12 触发驳回。",
+      "expect_decision": {"accepted": false, "rejected": true, "preserved": {"columns": [{"cx": 0.35, "cy": 0.5, "eps": 9.0}], "feed": "on", "active_needle": "A"}}
+    }
+  ],
+  "illegal_cases": [
+    {"name": "three-columns", "columns": [{"cx": 0.2, "cy": 0.3, "eps": 5}, {"cx": 0.5, "cy": 0.5, "eps": 5}, {"cx": 0.8, "cy": 0.7, "eps": 5}], "expect_reject": true},
+    {"name": "eps-too-high", "columns": [{"cx": 0.5, "cy": 0.5, "eps": 12.5}], "expect_reject": true},
+    {"name": "eps-equals-one", "columns": [{"cx": 0.5, "cy": 0.5, "eps": 1.0}], "expect_reject": true},
+    {"name": "out-of-cavity-center", "columns": [{"cx": 0.05, "cy": 0.5, "eps": 9}], "expect_reject": true},
+    {"name": "overlap", "columns": [{"cx": 0.65, "cy": 0.5, "eps": 9}, {"cx": 0.6, "cy": 0.5, "eps": 9}], "expect_reject": true},
+    {"name": "contains-needle-A", "columns": [{"cx": 0.15, "cy": 0.5, "eps": 9}], "expect_reject": true},
+    {"name": "contains-needle-B", "columns": [{"cx": 0.85, "cy": 0.5, "eps": 9}], "expect_reject": true}
+  ]
+}

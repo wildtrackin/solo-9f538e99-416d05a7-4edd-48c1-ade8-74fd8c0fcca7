@@ -1,0 +1,59 @@
+# 配谐切馈台 —— Docker Compose 启动约定
+#
+# 启动切馈台：
+#   docker compose up --build            # 前台运行，端口 18080 -> 容器 8080
+#   docker compose up -d --build         # 后台运行
+# 验证规定动作序列（在另一个终端或用 check profile）：
+#   python3 scripts/scenario_client.py http://127.0.0.1:18080
+# 容器内一键复现（check profile）：
+#   docker compose --profile check up --build repro
+# 状态持久化在命名卷 station-data（state.json），重启容器/服务后状态可读。
+
+services:
+  feed-station:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gsb-cavity-feed-station:1.0.0
+    container_name: gsb-feed-station
+    ports:
+      - "18080:8080"
+    environment:
+      STATION_HOST: "0.0.0.0"
+      STATION_PORT: "8080"
+      STATION_STATE: "/var/lib/feed-station/state.json"
+      CAVITY_SOLVER_BIN: "/opt/cavity-bench/cavity-solve"
+      CAVITY_CACHE_DIR: "/var/cache/feed-station"
+    volumes:
+      - station-data:/var/lib/feed-station
+      - station-cache:/var/cache/feed-station
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5); sys.exit(0 if r.status==200 else 1)"]
+      interval: "10s"
+      timeout: "5s"
+      start_period: "25s"
+      retries: 12
+    restart: unless-stopped
+
+  # 一次性复现服务：对已健康的 feed-station 执行 samples/scenario.json 全序列。
+  repro:
+    image: gsb-cavity-feed-station:1.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gsb-feed-station-repro
+    profiles: ["check"]
+    depends_on:
+      feed-station:
+        condition: service_healthy
+    # 镜像 CMD 是 server；这里用 entrypoint=python3 + command 覆盖为客户端，
+    # 避免镜像 CMD 被追加为 scenario_client 的多余参数。
+    entrypoint: ["python3"]
+    command: ["/app/scripts/scenario_client.py", "http://feed-station:8080", "--out", "/tmp/scenario-trace.json"]
+    restart: "no"
+
+volumes:
+  station-data:
+    name: gsb-feed-station-data
+  station-cache:
+    name: gsb-feed-station-cache
